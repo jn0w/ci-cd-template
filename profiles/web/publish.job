@@ -1,0 +1,9 @@
+  publish:
+    needs: gate
+    if: github.event_name == 'push' && !github.event.deleted && github.ref == 'refs/heads/main' && needs.gate.result == 'success'
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
