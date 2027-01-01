@@ -1,7 +1,7 @@
 # Engineering notes
 
 - [2027-01-01 · Pipeline design and release tradeoffs](design.md)
-- [Local verification and hosted acceptance checks](verification.md)
+- [Local tests and 2027-01-01 live Pages results](verification.md)
 - [Incident history](postmortems.md)
 - [Operator runbook installed in each project](../.ci/README.md)
 - [Template and adoption guide](../README.md)

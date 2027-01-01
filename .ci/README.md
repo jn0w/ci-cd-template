@@ -20,7 +20,7 @@ The template repository itself runs Python tests and actionlint. Keep the local 
 
 1. Confirm GitHub Actions is enabled, `main` is the default branch, merge commits are enabled, and both `main` and `dev` exist. Create missing dev from verified main with authorization. Disable automatic deletion of dev. Check the [ruleset plan requirements](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) for private repositories.
 2. Open the setup PR to dev. Confirm **CI gate (dev)** appears. Apply and verify the dev rule below before merging with approval. Wait for **CI push** on the integrated dev SHA. Open dev to main, confirm **CI gate (main)** and repeat the protection steps for main before promotion. If GitHub cannot discover the new workflow during bootstrap, check the Actions settings and default branch. Do not waive existing protection.
-3. Review existing settings and [dev.json](rulesets/dev.json) and [main.json](rulesets/main.json). With repository admin approval apply each missing ruleset before the corresponding merge once its check has run. Run each creation command once, when its branch is ready. Update matching existing rules in Settings instead of duplicating them. Run at the repository root using an authenticated GitHub CLI. Inspect the printed repository first.
+3. Review existing settings and [dev.json](rulesets/dev.json) and [main.json](rulesets/main.json). With repository admin approval apply each missing ruleset before the corresponding merge once its check has run. Run each creation command once, when its branch is ready. Update matching existing rules in Settings instead of duplicating them. The examples use an authenticated GitHub CLI at the project root. If the CLI is unavailable, an authorized agent can use the equivalent GitHub REST endpoints under the verified repository or configure rules in Settings. Keep tokens out of files and output. Inspect the repository and existing rules first.
 
 ```sh
 gh repo view --json nameWithOwner,defaultBranchRef
@@ -40,6 +40,12 @@ gh api 'repos/{owner}/{repo}/rules/branches/main'
 ```
 
 5. In a disposable repository verify a failing test blocks a PR, a feature-to-main PR fails policy, a new passing commit unblocks dev, and only the tested dev SHA can reach main. Check a restricted user's direct push is denied there. Confirm settings after any migration. If rules are unavailable, CI provides feedback only. Do not assume enforcement.
+
+### When a passing gate still shows as expected
+
+Keep one target PR per head commit. For a wrong-source test, use a separate test commit. Complete and close that negative control before testing the intended promotion. Editing a PR title or body retriggers CI because the caller subscribes to `edited`.
+
+If a merge returns HTTP 405 with a missing check, inspect the effective rules and the latest **pull request** run for the current SHA and base. Verify the exact gate name and GitHub Actions app. A successful push run cannot satisfy the PR rule. If another PR used the same commit, close the obsolete PR when authorized, then update the intended PR with test evidence to trigger a fresh run. Wait for the gate and confirm mergeability again. Leave protections in place.
 
 ## Release loop
 
@@ -61,6 +67,14 @@ For a service or different host, start with node or custom. Follow the web profi
 Freeze new promotions and check for pending production runs. Identify the last **known working** release using smoke tests, monitoring and commit history. A green check alone cannot establish that it worked.
 
 **Quick Pages recovery** — In Actions find the previous successful **CI** push on main and verify its SHA. Copy the numeric run ID from the run URL. With deployment authorization open **Pages release or rollback → Run workflow**, select main, enter the ID and run. The workflow verifies the run and republishes its archived site without rebuilding old code. Check the summary, URL and critical routes. Artifacts request 30 days of retention, subject to repository limits and deletion. An expired or missing artifact blocks recovery through this path. This operation leaves Git unchanged. A new successful main run can replace it.
+
+For an authorized agent with GitHub CLI, substitute the numeric ID of the known working main run and confirm the target repository before dispatch. Watch the resulting run, check the selected SHA in its summary and verify a release-specific marker over HTTPS. To end a drill, repeat with the latest working main run. The two deployments can show the same current Git SHA because dispatch runs from main.
+
+```sh
+gh repo view --json nameWithOwner
+gh workflow run pages.yml --ref main -f run_id=RUN_ID
+gh run list --workflow pages.yml --limit 3
+```
 
 **Source recovery for every profile** — Review the latest merge and its first parent, then preview and stage a revert using Python 3.10+ and a full clone. Replace `STABLE_SHA` with that full parent SHA only after confirming it worked.
 
