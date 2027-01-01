@@ -23,3 +23,11 @@ See the [runbook](../.ci/README.md) for exact controls and [verification record]
 ## 2027-01-01 · Release source for new installations
 
 Use the verified main commit of this repository for new projects. Record its full SHA so an agent can reproduce the installation after main advances. A local checkout may be on a task branch, so compare it with the fetched release before running the installer. Existing projects keep their reviewed files until an explicit upgrade.
+
+## Existing project migration
+
+2027-01-01 · A successful pipeline can still omit important tests. The [migration guide](../.ci/MIGRATION.md) requires agents to compare collected suites and asserted behaviors before and after adoption. Existing coverage thresholds remain in force. A single percentage across languages would miss differences in instrumentation and critical behavior.
+
+All profiles include the guide so the target project retains the procedure. Previewing files in a separate Git directory costs a manual comparison but preserves existing workflows, host settings and stronger checks. The installer cannot assess application risk or activate repository settings. The agent records evidence and any incomplete stage in the target project.
+
+Local verification on `docs/existing-project-migration` from dev `f21fef4` used the [test commands](verification.md). The preview test initially failed because the guide was absent. After adding it to shared files, all 17 tests and actionlint passed. The documented CLI preview produced a lintable workflow in a temporary directory. Direct installation against a conflicting workflow refused to write and preserved the original. No live project was migrated.

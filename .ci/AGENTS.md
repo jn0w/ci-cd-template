@@ -1,6 +1,7 @@
 # Agent contract for this pipeline
 
 - Read the [runbook](README.md) and project instructions before edits. Inspect remotes, branch status, existing checks, lockfiles, supported platforms and release targets. Work on a fresh task branch from current dev. Preserve existing checks and unrelated changes.
+- For a requested migration, follow the [migration guide](MIGRATION.md). Audit coverage before and after the change. Record tests for critical flows, gaps and CI evidence in the project's `jakub_docs/ci-cd-migration.md`. Missing audit evidence or unresolved critical gaps block completion.
 - Define observable acceptance criteria. Match the actual project commands in [checks.yml](../.github/workflows/checks.yml). Exercise negative cases, verify tests were collected and inspect the resulting build. Record commands, revision, evidence, untested paths and risks.
 - Preserve [the caller](../.github/workflows/ci.yml), [promotion policy](policy.py) and [rulesets](rulesets/dev.json) together. Only same-repository dev with a successful push run for its exact SHA may promote. Keep both gates unique, unconditional and aligned with GitHub settings. Never skip CI, hide a failure, add path filters to required checks or use optional test scripts.
 - Treat PR input as untrusted. Keep credentials out of builds and logs. Review all workflow and dependency changes, pin external actions to reviewed immutable SHAs and avoid privileged PR events. Do not execute PR code with deployment permissions.

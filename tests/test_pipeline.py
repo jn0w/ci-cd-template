@@ -153,6 +153,8 @@ class Repository(unittest.TestCase):
                 self.git("clone", "-q", "--local", str(self.root), str(project))
                 install.install(project, profile)
                 install.install(project, profile)
+                self.assertEqual((project / ".ci/MIGRATION.md").read_bytes(),
+                                 (install.ROOT / ".ci/MIGRATION.md").read_bytes())
                 check_links(project, (project / ".ci").glob("*.md"))
                 workflows = project / install.WORKFLOWS
                 ci = workflow(workflows / "ci.yml")
@@ -173,6 +175,19 @@ class Repository(unittest.TestCase):
                         if "uses: actions/" in line:
                             self.assertRegex(line, r"@[a-f0-9]{40} # v")
                 subprocess.run(["actionlint"], cwd=project, check=True)
+
+    def test_migration_preview_preserves_existing_workflow(self):
+        existing = self.root / install.WORKFLOWS / "ci.yml"
+        existing.parent.mkdir(parents=True)
+        existing.write_bytes(b"existing CI")
+        preview = self.root.parent / "ci-preview"
+        self.git("init", "-q", "-b", "chore/preview", str(preview))
+        with redirect_stdout(StringIO()):
+            install.install(preview, "custom")
+        self.assertTrue((preview / ".ci/MIGRATION.md").is_file())
+        self.assertTrue((preview / install.WORKFLOWS / "ci.yml").is_file())
+        self.assertEqual(existing.read_bytes(), b"existing CI")
+        self.assertFalse((self.root / ".ci").exists())
 
     def test_no_partial_install_on_conflict(self):
         existing = self.root / install.WORKFLOWS / "checks.yml"
