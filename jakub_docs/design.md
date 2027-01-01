@@ -19,3 +19,7 @@ GitHub can [accept skipped checks](https://docs.github.com/en/actions/how-tos/wr
 GitHub Pages gives static sites a working implementation without a vendor secret. The tested site is archived once, then deployed with limited permissions. A manually selected green main run can supply a prior artifact for fast recovery. Deployment state can temporarily differ from Git. The source revert repairs the history through normal checks while preserving unrelated dev work. For services, add health checks and a data migration plan before enabling delivery. Mobile stores and desktop installers need separate signing and distribution policies.
 
 See the [runbook](../.ci/README.md) for exact controls and [verification record](verification.md) for evidence.
+
+## 2027-01-01 · Release source for new installations
+
+Use the verified main commit of this repository for new projects. Record its full SHA so an agent can reproduce the installation after main advances. A local checkout may be on a task branch, so compare it with the fetched release before running the installer. Existing projects keep their reviewed files until an explicit upgrade.

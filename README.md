@@ -14,11 +14,16 @@ Every branch push runs project checks. PRs to dev and main test the proposed mer
 
 **Enforcement requires one-time GitHub setup in each repository.** The installer copies workflows and ruleset definitions. A maintainer must [activate and verify the rules](.ci/README.md#activate-protection-once-per-repository) to block direct pushes and failed merges.
 
-## Adopt in an existing project
+## Adopt in a new or existing project
 
-From this checkout, use Python 3.10+ and Git. Replace the example directory with your project root on a fresh task branch from updated dev.
+Use [main](https://github.com/jn0w/ci-cd-template/tree/main) as the release source. Start with a clean checkout of the latest main commit and confirm its push CI succeeded. Record the full commit SHA in the consuming project's engineering notes. Existing installations keep their own copies until you review an upgrade.
+
+With Python 3.10+ and Git, run the following from the parent directory of the target repository. Use a fresh checkout directory for the template. Replace `my-app` with the project root on a task branch from updated dev.
 
 ```sh
+git clone --branch main --single-branch https://github.com/jn0w/ci-cd-template.git
+cd ci-cd-template
+git rev-parse HEAD
 python install.py ../my-app web
 ```
 
