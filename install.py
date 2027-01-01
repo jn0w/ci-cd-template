@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PROFILES = ("web", "node", "desktop", "ios", "custom")
 SHARED = (".ci/policy.py", ".ci/revert.py", ".ci/README.md", ".ci/AGENTS.md",
+          ".ci/MIGRATION.md",
           ".ci/rulesets/dev.json", ".ci/rulesets/main.json")
 WORKFLOWS = ".github/workflows"
 
