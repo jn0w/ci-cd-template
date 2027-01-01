@@ -2,6 +2,8 @@
 
 Read [agent instructions](AGENTS.md) before changing this pipeline. The installer writes files locally. A maintainer must configure GitHub separately.
 
+For an existing repository, follow the [migration guide](MIGRATION.md) before installing or replacing checks.
+
 ## Choose the project checks
 
 Inspect [checks.yml](../.github/workflows/checks.yml). Keep the required job unconditional. Verify the commands locally and add integration, regression and platform tests appropriate to the app. A successful command that collected zero tests is a configuration problem.

@@ -16,6 +16,8 @@ Every branch push runs project checks. PRs to dev and main test the proposed mer
 
 ## Adopt in a new or existing project
 
+**Existing project?** Start with the [migration guide](.ci/MIGRATION.md) to audit test coverage and preview changes before touching the current pipeline.
+
 Use [main](https://github.com/jn0w/ci-cd-template/tree/main) as the release source. Start with a clean checkout of the latest main commit and confirm its push CI succeeded. Record the full commit SHA in the consuming project's engineering notes. Existing installations keep their own copies until you review an upgrade.
 
 With Python 3.10+ and Git, run the following from the parent directory of the target repository. Use a fresh checkout directory for the template. Replace `my-app` with the project root on a task branch from updated dev.
